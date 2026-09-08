@@ -1,16 +1,15 @@
-import NextAuth from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
-import { PrismaAdapter } from "@next-auth/prisma-adapter";
-import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import type { NextAuthOptions } from "next-auth";
-import type { JWT } from "next-auth/jwt";
-
-// Créer Prisma DIRECTEMENT ici (pas d'import du singleton)
-const prisma = new PrismaClient();
+import { prisma } from "./prisma";
 
 export const authOptions: NextAuthOptions = {
-    adapter: PrismaAdapter(prisma),
+    // Credentials authentication must use JWT sessions. The Prisma adapter
+    // expects NextAuth's Account/Session models, which are intentionally not
+    // part of this application's domain schema.
+    session: {
+        strategy: "jwt",
+    },
 
     providers: [
         CredentialsProvider({
@@ -61,7 +60,7 @@ export const authOptions: NextAuthOptions = {
     },
 
     callbacks: {
-        async jwt({ token, user }: { token: JWT; user?: any }): Promise<JWT> {
+        async jwt({ token, user }) {
             if (user) {
                 token.id = user.id;
                 token.role = user.role;
@@ -69,7 +68,7 @@ export const authOptions: NextAuthOptions = {
             return token;
         },
 
-        async session({ session, token }: { session: any; token: JWT }): Promise<any> {
+        async session({ session, token }) {
             if (session.user) {
                 session.user.id = token.id as string;
                 session.user.role = token.role as string;
