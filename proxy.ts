@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import type { JWT } from 'next-auth/jwt';
 
 export default withAuth(
-    function middleware(req) {
+    function proxy() {
         return NextResponse.next();
     },
     {
@@ -14,5 +14,10 @@ export default withAuth(
 );
 
 export const config = {
-    matcher: ['/restaurants', '/checkout', '/orders', '/dashboard'],
+    matcher: [
+        '/restaurants/:path*',
+        '/checkout/:path*',
+        '/orders/:path*',
+        '/dashboard/:path*',
+    ],
 };

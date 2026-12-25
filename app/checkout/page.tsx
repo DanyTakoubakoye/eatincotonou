@@ -288,7 +288,7 @@ export default function CheckoutPage() {
                                     setError('');
 
                                     try {
-                                        // Créer la commande
+                                        // 1. Créer la commande
                                         const response = await fetch('/api/orders', {
                                             method: 'POST',
                                             headers: { 'Content-Type': 'application/json' },
@@ -313,9 +313,28 @@ export default function CheckoutPage() {
                                             return;
                                         }
 
-                                        // Succès
-                                        clearCart();
-                                        router.push(`/order-confirmation/${data.orderId}`);
+                                        // 2. Paiement à la livraison : commande confirmée tout de suite
+                                        if (paymentMethod === 'COD') {
+                                            clearCart();
+                                            router.push(`/order-confirmation/${data.orderId}`);
+                                            return;
+                                        }
+
+                                        // 3. Paiement en ligne : obtenir l'URL FedaPay
+                                        const payRes = await fetch('/api/payments/create', {
+                                            method: 'POST',
+                                            headers: { 'Content-Type': 'application/json' },
+                                            body: JSON.stringify({ orderId: data.orderId }),
+                                        });
+                                        const payData = await payRes.json();
+
+                                        if (!payRes.ok || !payData.url) {
+                                            setError(payData.error || 'Impossible de lancer le paiement');
+                                            return;
+                                        }
+
+                                        // Le panier est conservé tant que le paiement n'est pas confirmé
+                                        window.location.href = payData.url;
                                     } catch (err) {
                                         setError('Une erreur s\'est produite');
                                         console.error(err);

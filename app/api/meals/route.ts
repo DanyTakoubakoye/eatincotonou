@@ -1,7 +1,5 @@
-import { PrismaClient } from '@prisma/client';
 import { NextRequest, NextResponse } from 'next/server';
-
-const prisma = new PrismaClient();
+import { prisma } from '@/lib/prisma';
 
 export async function GET(request: NextRequest) {
     try {
@@ -9,7 +7,7 @@ export async function GET(request: NextRequest) {
 
         // Récupérer les filtres
         const appetiteLevel = searchParams.get('appetiteLevel'); // LEGER ou CONSISTANT
-        const cuisine = searchParams.get('cuisine'); // LOCAL, INDIAN, etc
+        const cuisine = searchParams.get('cuisine'); // LOCAL, INDIAN, etc.
         const flavorProfile = searchParams.get('flavorProfile'); // SUCRE, SALE, EPICE
         const city = searchParams.get('city') || 'Cotonou';
 

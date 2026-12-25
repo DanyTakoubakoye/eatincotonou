@@ -269,6 +269,8 @@ model Order {
   
   // Adresse livraison
   deliveryAddress       String
+  customerName          String?
+  customerPhone         String?
   deliveryCity          String      @default("Cotonou")
   deliveryLatitude      Float?
   deliveryLongitude     Float?

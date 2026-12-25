@@ -41,6 +41,12 @@ export function Navbar() {
                     {/* User Menu */}
                     {status === 'authenticated' && session?.user ? (
                         <div className="flex gap-4 items-center">
+                            <Link
+                                href="/orders"
+                                className="hover:text-blue-600 font-bold"
+                            >
+                                Mes commandes
+                            </Link>
                             <span className="text-sm text-gray-600">
                                 Bienvenue, {session.user.name}
                             </span>
