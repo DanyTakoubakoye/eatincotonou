@@ -15,7 +15,6 @@ export default withAuth(
 
 export const config = {
     matcher: [
-        '/restaurants/:path*',
         '/checkout/:path*',
         '/orders/:path*',
         '/dashboard/:path*',
