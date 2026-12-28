@@ -9,7 +9,7 @@ export default function Home() {
           🍽️ eatinCotonou
         </h1>
         <p className="text-2xl text-gray-700 mb-8">
-          Commande tes plats favoris en ligne
+          Commandez ici vos plats favoris en toute simplicité
         </p>
 
         {/* Main CTA */}
@@ -22,18 +22,22 @@ export default function Home() {
 
         {/* Features */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
-          <div className="bg-white p-6 rounded-lg shadow">
-            <h3 className="text-2xl mb-3">🥗 Filtre Léger</h3>
-            <p className="text-gray-600">Salades, fruits, snacks</p>
-          </div>
-          <div className="bg-white p-6 rounded-lg shadow">
-            <h3 className="text-2xl mb-3">🍲 Filtre Consistant</h3>
-            <p className="text-gray-600">Plats complets, vrais repas</p>
-          </div>
-          <div className="bg-white p-6 rounded-lg shadow">
-            <h3 className="text-2xl mb-3">⚡ Livraison Rapide</h3>
-            <p className="text-gray-600">Reçois ta commande en 30min</p>
-          </div>
+          {[
+            { href: '/restaurants?appetiteLevel=LEGER', emoji: '🥗', title: 'Je veux manger léger', text: 'Salades, fruits, snacks' },
+            { href: '/restaurants?appetiteLevel=CONSISTANT', emoji: '🍲', title: 'Je veux manger consistant', text: 'Plats complets, vrais repas' },
+            { href: '/restaurants?delivery=rapide', emoji: '⚡', title: 'Je veux une livraison rapide', text: 'Reçois ta commande en 30min' },
+          ].map((card) => (
+            <Link
+              key={card.href}
+              href={card.href}
+              className="block bg-white p-6 rounded-lg shadow transition hover:shadow-xl hover:-translate-y-1 hover:bg-blue-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-300"
+            >
+              <h3 className="text-2xl mb-3">
+                {card.emoji} {card.title}
+              </h3>
+              <p className="text-gray-600">{card.text}</p>
+            </Link>
+          ))}
         </div>
       </div>
     </div>
