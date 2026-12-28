@@ -144,6 +144,9 @@ export default function CartPage() {
                             {/* Checkout Button */}
                             <Link
                                 href="/checkout"
+                                // Pas de préchargement : une redirection vers la connexion préchargée avant
+                                // le login resterait en cache et renverrait vers la connexion une fois connecté.
+                                prefetch={false}
                                 className="block w-full bg-blue-500 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-600 text-center mb-4"
                             >
                                 Passer la commande →

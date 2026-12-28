@@ -92,7 +92,7 @@ export default function MyOrdersPage() {
 
               {order.status === 'PENDING' && (
                 <div className="text-right mt-3">
-                  <Link href="/checkout" className="text-blue-600 font-bold text-sm">
+                  <Link href="/checkout" prefetch={false} className="text-blue-600 font-bold text-sm">
                     Reprendre le paiement
                   </Link>
                 </div>
