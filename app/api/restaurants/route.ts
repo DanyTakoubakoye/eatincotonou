@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { Prisma } from '@prisma/client';
+import { OrderStatus, Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 
 const APPETITE_LEVELS = ['LEGER', 'CONSISTANT'] as const;
@@ -7,6 +7,16 @@ const FLAVOR_PROFILES = ['SUCRE', 'SALE', 'EPICE', 'MIX'] as const;
 const CUISINES = ['LOCAL', 'INDIAN', 'CHINESE', 'ITALIAN', 'EUROPEAN', 'AFRICAN_OTHER'] as const;
 
 const TOP_MEALS_LIMIT = 3;
+
+// Commandes prises en compte dans le classement : confirmées et toutes les étapes suivantes.
+// Exclues : PENDING (non confirmée), CANCELLED et FAILED.
+const RANKED_ORDER_STATUSES: OrderStatus[] = [
+    'CONFIRMED',
+    'PREPARING',
+    'READY',
+    'OUT_FOR_DELIVERY',
+    'DELIVERED',
+];
 
 function pick<T extends string>(value: string | null, allowed: readonly T[]): T | undefined {
     return value && (allowed as readonly string[]).includes(value) ? (value as T) : undefined;
@@ -65,7 +75,7 @@ export async function GET(request: NextRequest) {
             orderBy: { rating: 'desc' },
         });
 
-        // Quantités commandées par plat, sur les commandes confirmées uniquement
+        // Quantités commandées par plat, sur les commandes confirmées ou plus avancées
         const mealIds = restaurants.flatMap((r) => r.meals.map((m) => m.id));
         const orderedQuantities =
             mealIds.length === 0
@@ -74,7 +84,7 @@ export async function GET(request: NextRequest) {
                       by: ['mealId'],
                       where: {
                           mealId: { in: mealIds },
-                          order: { status: 'CONFIRMED' },
+                          order: { status: { in: RANKED_ORDER_STATUSES } },
                       },
                       _sum: { quantity: true },
                   });
