@@ -29,11 +29,11 @@ export default function CheckoutPage() {
     if (items.length === 0) {
         return (
             <div className="min-h-screen bg-gray-50">
-                <div className="max-w-2xl mx-auto px-4 py-8">
-                    <h1 className="text-3xl font-bold mb-8">Passer la commande</h1>
+                <div className="max-w-2xl mx-auto px-4 py-6 md:py-8">
+                    <h1 className="text-2xl sm:text-3xl font-bold mb-6 md:mb-8">Passer la commande</h1>
 
-                    <div className="bg-white rounded-lg shadow p-12 text-center">
-                        <p className="text-2xl text-gray-600 mb-6">Votre panier est vide</p>
+                    <div className="bg-white rounded-lg shadow p-6 sm:p-12 text-center">
+                        <p className="text-xl sm:text-2xl text-gray-600 mb-6">Votre panier est vide</p>
                         <Link
                             href="/restaurants"
                             className="inline-block bg-blue-500 text-white font-bold py-3 px-6 rounded-lg hover:bg-blue-600"
@@ -50,12 +50,12 @@ export default function CheckoutPage() {
     if (step === 1) {
         return (
             <div className="min-h-screen bg-gray-50">
-                <div className="max-w-2xl mx-auto px-4 py-8">
-                    <h1 className="text-3xl font-bold mb-8">Adresse de livraison</h1>
+                <div className="max-w-5xl mx-auto px-4 py-6 md:py-8">
+                    <h1 className="text-2xl sm:text-3xl font-bold mb-6 md:mb-8">Adresse de livraison</h1>
 
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
                         {/* Formulaire */}
-                        <div className="lg:col-span-2 bg-white rounded-lg shadow p-6">
+                        <div className="lg:col-span-2 bg-white rounded-lg shadow p-4 sm:p-6">
                             <form
                                 onSubmit={(e) => {
                                     e.preventDefault();
@@ -139,7 +139,7 @@ export default function CheckoutPage() {
                                 </div>
 
                                 {/* Buttons */}
-                                <div className="flex gap-4">
+                                <div className="flex flex-col-reverse sm:flex-row gap-3 sm:gap-4">
                                     <Link
                                         href="/cart"
                                         className="flex-1 bg-gray-300 text-gray-700 font-bold py-3 px-4 rounded-lg hover:bg-gray-400 text-center"
@@ -158,12 +158,12 @@ export default function CheckoutPage() {
 
                         {/* Résumé panier */}
                         <div className="lg:col-span-1">
-                            <div className="bg-white rounded-lg shadow p-6 sticky top-4">
+                            <div className="bg-white rounded-lg shadow p-4 sm:p-6 lg:sticky lg:top-4">
                                 <h2 className="text-xl font-bold mb-6">Résumé</h2>
 
                                 <div className="space-y-2 mb-4 pb-4 border-b max-h-48 overflow-y-auto">
                                     {items.map((item) => (
-                                        <div key={item.id} className="flex justify-between text-sm">
+                                        <div key={item.id} className="flex justify-between gap-2 text-sm">
                                             <span>
                                                 {item.mealName} x{item.quantity}
                                             </span>
@@ -184,7 +184,7 @@ export default function CheckoutPage() {
                                     <span className="font-bold">{deliveryFee.toLocaleString()} XOF</span>
                                 </div>
 
-                                <div className="flex justify-between text-2xl font-bold">
+                                <div className="flex justify-between text-xl sm:text-2xl font-bold">
                                     <span>Total</span>
                                     <span className="text-blue-600">{total.toLocaleString()} XOF</span>
                                 </div>
@@ -199,12 +199,12 @@ export default function CheckoutPage() {
     // Étape 2 : Paiement
     return (
         <div className="min-h-screen bg-gray-50">
-            <div className="max-w-2xl mx-auto px-4 py-8">
-                <h1 className="text-3xl font-bold mb-8">Méthode de paiement</h1>
+            <div className="max-w-5xl mx-auto px-4 py-6 md:py-8">
+                <h1 className="text-2xl sm:text-3xl font-bold mb-6 md:mb-8">Méthode de paiement</h1>
 
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
                     {/* Paiement */}
-                    <div className="lg:col-span-2 bg-white rounded-lg shadow p-6">
+                    <div className="lg:col-span-2 bg-white rounded-lg shadow p-4 sm:p-6">
                         {error && (
                             <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
                                 {error}
@@ -261,7 +261,7 @@ export default function CheckoutPage() {
                         </div>
 
                         {/* Adresse info */}
-                        <div className="bg-gray-50 rounded-lg p-4 mb-6">
+                        <div className="bg-gray-50 rounded-lg p-4 mb-6 break-words">
                             <h3 className="font-bold mb-2">Adresse de livraison</h3>
                             <p className="text-gray-700">{fullName}</p>
                             <p className="text-gray-700">{address}</p>
@@ -275,7 +275,7 @@ export default function CheckoutPage() {
                         </div>
 
                         {/* Buttons */}
-                        <div className="flex gap-4">
+                        <div className="flex flex-col-reverse sm:flex-row gap-3 sm:gap-4">
                             <button
                                 onClick={() => setStep(1)}
                                 className="flex-1 bg-gray-300 text-gray-700 font-bold py-3 px-4 rounded-lg hover:bg-gray-400"
@@ -352,12 +352,12 @@ export default function CheckoutPage() {
 
                     {/* Résumé */}
                     <div className="lg:col-span-1">
-                        <div className="bg-white rounded-lg shadow p-6 sticky top-4">
+                        <div className="bg-white rounded-lg shadow p-4 sm:p-6 lg:sticky lg:top-4">
                             <h2 className="text-xl font-bold mb-6">Résumé</h2>
 
                             <div className="space-y-2 mb-4 pb-4 border-b max-h-48 overflow-y-auto">
                                 {items.map((item) => (
-                                    <div key={item.id} className="flex justify-between text-sm">
+                                    <div key={item.id} className="flex justify-between gap-2 text-sm">
                                         <span>
                                             {item.mealName} x{item.quantity}
                                         </span>
@@ -378,7 +378,7 @@ export default function CheckoutPage() {
                                 <span className="font-bold">{deliveryFee.toLocaleString()} XOF</span>
                             </div>
 
-                            <div className="flex justify-between text-2xl font-bold">
+                            <div className="flex justify-between text-xl sm:text-2xl font-bold">
                                 <span>Total</span>
                                 <span className="text-blue-600">{total.toLocaleString()} XOF</span>
                             </div>

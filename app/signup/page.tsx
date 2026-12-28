@@ -60,8 +60,8 @@ export default function SignupPage() {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-100">
-            <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
+        <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4 py-8">
+            <div className="bg-white p-6 sm:p-8 rounded-lg shadow-md w-full max-w-md">
                 <h1 className="text-2xl font-bold mb-6 text-center">Sign Up</h1>
 
                 {error && (
@@ -80,7 +80,7 @@ export default function SignupPage() {
                             type="text"
                             value={name}
                             onChange={(e) => setName(e.target.value)}
-                            className="w-full px-3 py-2 border border-gray-300 rounded"
+                            className="w-full px-3 py-2.5 border border-gray-300 rounded text-base"
                             required
                         />
                     </div>
@@ -94,7 +94,7 @@ export default function SignupPage() {
                             type="email"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            className="w-full px-3 py-2 border border-gray-300 rounded"
+                            className="w-full px-3 py-2.5 border border-gray-300 rounded text-base"
                             required
                         />
                     </div>
@@ -108,7 +108,7 @@ export default function SignupPage() {
                             type="password"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
-                            className="w-full px-3 py-2 border border-gray-300 rounded"
+                            className="w-full px-3 py-2.5 border border-gray-300 rounded text-base"
                             required
                         />
                     </div>
@@ -122,7 +122,7 @@ export default function SignupPage() {
                             type="password"
                             value={confirmPassword}
                             onChange={(e) => setConfirmPassword(e.target.value)}
-                            className="w-full px-3 py-2 border border-gray-300 rounded"
+                            className="w-full px-3 py-2.5 border border-gray-300 rounded text-base"
                             required
                         />
                     </div>
@@ -131,7 +131,7 @@ export default function SignupPage() {
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full bg-green-500 text-white font-bold py-2 px-4 rounded hover:bg-green-600 disabled:bg-gray-400"
+                        className="w-full bg-green-500 text-white font-bold py-3 px-4 rounded hover:bg-green-600 disabled:bg-gray-400"
                     >
                         {loading ? 'Creating account...' : 'Sign Up'}
                     </button>

@@ -48,11 +48,11 @@ export default function MyOrdersPage() {
   }
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-10">
-      <h1 className="text-3xl font-bold mb-6">Mes commandes</h1>
+    <div className="max-w-3xl mx-auto px-4 py-6 md:py-10">
+      <h1 className="text-2xl sm:text-3xl font-bold mb-6">Mes commandes</h1>
 
       {orders.length === 0 ? (
-        <div className="bg-white rounded-lg shadow p-8 text-center">
+        <div className="bg-white rounded-lg shadow p-6 sm:p-8 text-center">
           <p className="text-gray-600 mb-4">Vous n'avez pas encore de commande.</p>
           <Link href="/restaurants" className="text-blue-600 font-bold">
             Voir les restaurants
@@ -61,16 +61,16 @@ export default function MyOrdersPage() {
       ) : (
         <ul className="space-y-4">
           {orders.map((order) => (
-            <li key={order.id} className="bg-white rounded-lg shadow p-6">
-              <div className="flex justify-between items-start mb-3">
-                <div>
-                  <p className="font-bold text-lg">{order.restaurant.name}</p>
+            <li key={order.id} className="bg-white rounded-lg shadow p-4 sm:p-6">
+              <div className="flex flex-col-reverse items-start gap-2 sm:flex-row sm:justify-between mb-3">
+                <div className="min-w-0">
+                  <p className="font-bold text-lg break-words">{order.restaurant.name}</p>
                   <p className="text-sm text-gray-500">
                     #{order.id.slice(-6)} · {new Date(order.createdAt).toLocaleString('fr-FR')}
                   </p>
                 </div>
                 <span
-                  className={`text-sm font-bold px-3 py-1 rounded-full ${
+                  className={`shrink-0 text-sm font-bold px-3 py-1 rounded-full ${
                     order.status === 'CONFIRMED'
                       ? 'bg-green-100 text-green-700'
                       : 'bg-yellow-100 text-yellow-700'
