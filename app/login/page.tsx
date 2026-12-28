@@ -4,6 +4,21 @@ import { signIn } from 'next-auth/react';
 import { useState } from 'react';
 import Link from 'next/link';
 
+// Page vers laquelle revenir après la connexion (?callbackUrl=/checkout, ajouté par
+// proxy.ts). Seuls les chemins internes au site sont acceptés, pour éviter qu'un
+// lien piégé ne renvoie vers un site externe après la connexion.
+function getSafeCallbackUrl(): string {
+    const callbackUrl = new URLSearchParams(window.location.search).get('callbackUrl');
+    if (!callbackUrl) return '/';
+    try {
+        const url = new URL(callbackUrl, window.location.origin);
+        if (url.origin !== window.location.origin || url.pathname.startsWith('/login')) return '/';
+        return `${url.pathname}${url.search}${url.hash}`;
+    } catch {
+        return '/';
+    }
+}
+
 export default function LoginPage() {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -27,7 +42,7 @@ export default function LoginPage() {
             } else if (result?.ok) {
                 // Rechargement complet : vide le cache de navigation (pages préchargées
                 // avant la connexion, comme la redirection de /checkout vers la connexion).
-                window.location.assign('/');
+                window.location.assign(getSafeCallbackUrl());
             }
         } catch (err) {
             setError('An error occurred during login');
